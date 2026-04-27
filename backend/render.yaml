@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: research-paper-vetting-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PORT
+        value: 10000
+    disk:
+      name: models
+      mountPath: /opt/render/project/src/models
+      sizeGB: 1
